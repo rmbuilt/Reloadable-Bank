@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>GreenDot · App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #d9eae3 0%, #c0d9cf 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 16px;
+        }
+
+        .phone-frame {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            width: 100%;
+            max-width: 400px;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px rgba(0, 40, 20, 0.25);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .screen {
+            padding: 24px 20px 32px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Logo with two lines */
+        .page-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+        .logo-main {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0b3b2c;
+            line-height: 1.2;
+        }
+        .logo-main span {
+            font-size: 2.2rem;
+        }
+        .logo-sub {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #4f7564;
+            margin-left: 4px;
+            letter-spacing: 0.3px;
+        }
+
+        .nav-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .back-btn {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 0 8px 0 0;
+            color: #0a5c3e;
+            line-height: 1;
+        }
+        .back-btn:active {
+            opacity: 0.6;
+        }
+        .nav-header h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #0b3b2c;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+        .input-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #0b3b2c;
+            margin-bottom: 6px;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 16px 18px;
+            background: #f2faf6;
+            border: 1.5px solid #c8e0d6;
+            border-radius: 30px;
+            font-size: 1rem;
+        }
+        .input-group input:focus {
+            outline: none;
+            border-color: #0b3b2c;
+        }
+        .login-btn {
+            background: #0b3b2c;
+            color: white;
+            border: none;
+            border-radius: 40px;
+            padding: 18px;
+            width: 100%;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        .login-btn:active {
+            background: #155a43;
+        }
+
+        .legal-footer {
+            margin-top: 30px;
+            font-size: 0.65rem;
+            color: #5b7569;
+            text-align: center;
+            line-height: 1.5;
+            border-top: 1px solid #d0e2d9;
+            padding-top: 18px;
+        }
+        .legal-footer a {
+            color: #0b3b2c;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .greeting {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #0b3b2c;
+            margin-bottom: 4px;
+        }
+        .sub-greeting {
+            color: #3f6959;
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+
+        .balance-card {
+            background: #0b3b2c;
+            border-radius: 24px;
+            padding: 22px 20px;
+            color: white;
+            margin-bottom: 20px;
+        }
+        .balance-label {
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            opacity: 0.8;
+            margin-bottom: 6px;
+        }
+        .balance-amount {
+            font-size: 2.8rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+        .account-suffix {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .notification-banner {
+            background: #e3f2e9;
+            border-left: 5px solid #0b3b2c;
+            border-radius: 16px;
+            padding: 16px 18px;
+            margin: 24px 0;
+            font-size: 1rem;
+            color: #0b3b2c;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.1s;
+        }
+        .notification-banner:active {
+            background: #d0e8dd;
+        }
+        .notification-banner.disabled {
+            opacity: 0.7;
+            cursor: default;
+            pointer-events: none;
+        }
+
+        .feature-row {
+            display: flex;
+            gap: 12px;
+            margin: 28px 0 24px;
+        }
+        .feature-btn {
+            flex: 1;
+            background: #0b3b2c;
+            color: white;
+            border: none;
+            border-radius: 40px;
+            padding: 14px 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.1s;
+        }
+        .feature-btn:active {
+            background: #155a43;
+        }
+
+        .history-section {
+            margin-top: 20px;
+        }
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .history-header h3 {
+            font-size: 1.2rem;
+            color: #0b3b2c;
+        }
+        .history-actions {
+            display: flex;
+            gap: 16px;
+        }
+        .icon-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 4px;
+            color: #0b3b2c;
+        }
+        .icon-btn:active {
+            opacity: 0.6;
+        }
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid #ddebe4;
+        }
+        .history-item:last-child {
+            border-bottom: none;
+        }
+        .history-left {
+            font-weight: 500;
+            color: #1e4d3a;
+        }
+        .history-right {
+            text-align: right;
+            color: #0b3b2c;
+            font-weight: 600;
+        }
+        .history-date {
+            font-size: 0.8rem;
+            color: #6a8f7e;
+            margin-top: 2px;
+        }
+
+        .info-box {
+            background: #f8fdfa;
+            border-radius: 24px;
+            padding: 24px;
+            border: 1px solid #cceae0;
+            margin: 20px 0;
+        }
+        .info-box p {
+            font-size: 1.1rem;
+            color: #1d4e3b;
+            margin-bottom: 24px;
+            line-height: 1.4;
+        }
+        .link-btn {
+            background: #0b3b2c;
+            color: white;
+            border: none;
+            border-radius: 60px;
+            padding: 16px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            margin: 12px 0 24px;
+            transition: background 0.15s;
+        }
+        .link-btn:active {
+            background: #155a43;
+        }
+        .bullet-list {
+            margin: 20px 0;
+        }
+        .bullet-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 16px;
+            color: #1e4f3c;
+        }
+        .bullet-marker {
+            font-size: 1.2rem;
+        }
+        .bullet-text strong {
+            display: block;
+            font-size: 1rem;
+            margin-bottom: 2px;
+        }
+        .bullet-text span {
+            font-size: 0.9rem;
+            color: #567b6a;
+        }
+        .warning-note {
+            background: #fff6e0;
+            border-radius: 16px;
+            padding: 16px;
+            font-size: 0.9rem;
+            color: #7b5f2e;
+            border-left: 4px solid #e6b12e;
+            margin-top: 24px;
+        }
+
+        .deposit-heading {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0b3b2c;
+            margin-bottom: 8px;
+        }
+        .divider {
+            border: none;
+            border-top: 2px solid #c8e0d6;
+            margin: 8px 0 20px;
+        }
+        .ready-message {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #0b3b2c;
+            margin-bottom: 10px;
+        }
+        .instruction-message {
+            font-weight: 700;
+            color: #0b3b2c;
+            margin-bottom: 16px;
+            font-size: 1rem;
+        }
+        .description-message {
+            color: #1d5a43;
+            margin-bottom: 24px;
+            font-size: 1rem;
+        }
+        .action-btn {
+            background: #0b3b2c;
+            color: white;
+            border: none;
+            border-radius: 60px;
+            padding: 16px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .action-btn:active {
+            background: #155a43;
+        }
+
+        .request-content .action-message {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #0b3b2c;
+            margin: 20px 0 10px;
+        }
+        .request-content .secondary-message {
+            color: #3b6c57;
+            margin-bottom: 28px;
+            font-size: 1rem;
+        }
+
+        .step {
+            margin-bottom: 28px;
+        }
+        .step h4 {
+            font-size: 1.2rem;
+            color: #0b3b2c;
+            margin-bottom: 8px;
+        }
+        .step p {
+            color: #2a5543;
+            line-height: 1.5;
+        }
+        .security-box {
+            background: #fef1e0;
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 24px;
+            border-left: 4px solid #d98c2e;
+        }
+
+        .settings-item {
+            padding: 18px 0;
+            border-bottom: 1px solid #dee9e4;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            color: #0b3b2c;
+            font-size: 1.1rem;
+        }
+        .settings-item:last-child {
+            border-bottom: none;
+        }
+        .settings-item span {
+            font-size: 1.4rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-frame" id="app">
+        <!-- LOGIN VIEW -->
+        <div id="loginView" class="screen">
+            <div class="page-logo">
+                <div class="logo-main"><span>🟢</span> GreenDot</div>
+                <div class="logo-sub">Reloadable</div>
+            </div>
+            <div class="input-group">
+                <label>Full name</label>
+                <input type="text" id="loginName" placeholder="e.g., John Green">
+            </div>
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="loginEmail" placeholder="name@example.com">
+            </div>
+            <div class="input-group">
+                <label>PIN (6 digits)</label>
+                <input type="password" id="loginPin" placeholder="******" maxlength="6" inputmode="numeric">
+            </div>
+            <button class="login-btn" id="doLogin">Access Account</button>
+
+            <div class="legal-footer">
+                © 2025 Green Dot Corporation. All rights reserved. Green Dot Corporation NMLS #914924; Green Dot Bank NMLS #908739.<br>
+                Green Dot Bank, P.O. Box 1070, West Chester, OH 45071-1070.<br>
+                <a href="#">Unsubscribe</a>
+            </div>
+        </div>
+
+        <!-- DASHBOARD VIEW -->
+        <div id="dashboardView" class="screen hidden">
+            <div class="greeting" id="dashboardGreeting">👋 Welcome,<br><span id="userNameDisplay"></span></div>
+            <div class="sub-greeting">Welcome to Reloadable Bank! Your account is active and secure.</div>
+
+            <div class="balance-card">
+                <div class="balance-label">AVAILABLE BALANCE</div>
+                <div class="balance-amount" id="balanceAmount">$0.00</div>
+                <div class="account-suffix">Reloadable Account ··· 4291</div>
+            </div>
+
+            <div class="notification-banner" id="pendingDeposit">
+                💰 $175,000.00 deposit from Katie Cox – Tap to accept
+            </div>
+
+            <div class="feature-row">
+                <button class="feature-btn" id="gotoCardBtn">Card</button>
+                <button class="feature-btn" id="gotoDepositBtn">Deposit</button>
+                <button class="feature-btn" id="gotoRequestBtn">Request</button>
+            </div>
+
+            <div class="history-section">
+                <div class="history-header">
+                    <h3>Account History</h3>
+                    <div class="history-actions">
+                        <button class="icon-btn" id="settingsBtn">⚙️</button>
+                        <button class="icon-btn" id="logoutBtn">🚪</button>
+                    </div>
+                </div>
+                <div id="historyList"></div>
+            </div>
+        </div>
+
+        <!-- CARD VIEW -->
+        <div id="cardView" class="screen hidden">
+            <div class="page-logo">
+                <div class="logo-main"><span>🟢</span> GreenDot</div>
+                <div class="logo-sub">Reloadable</div>
+            </div>
+            <div class="nav-header">
+                <button class="back-btn" id="backFromCard">←</button>
+                <h2>Card</h2>
+            </div>
+            <div class="info-box">
+                <p style="font-size: 1.2rem; font-weight: 600;">reloadable</p>
+                <p>We're waiting for you to submit your Reloadable Visa® Card to link with this account.</p>
+                <button class="link-btn" id="toRegistrationFromCard">Link your Reloadable Card to your Reloadable Account</button>
+
+                <div class="bullet-list">
+                    <div class="bullet-item">
+                        <span class="bullet-marker">•</span>
+                        <div class="bullet-text">
+                            <strong>Withdraw from ATMs</strong>
+                            <span>Available after linking</span>
+                        </div>
+                    </div>
+                    <div class="bullet-item">
+                        <span class="bullet-marker">•</span>
+                        <div class="bullet-text">
+                            <strong>Shop anywhere</strong>
+                            <span>Ready to use after linking</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="warning-note">
+                    ⚠️ Do not register the card yourself or share details with unauthorized parties. Our team handles the secure registration process.
+                </div>
+            </div>
+        </div>
+
+        <!-- DEPOSIT VIEW -->
+        <div id="depositView" class="screen hidden">
+            <div class="page-logo">
+                <div class="logo-main"><span>🟢</span> GreenDot</div>
+                <div class="logo-sub">Reloadable</div>
+            </div>
+            <div class="nav-header">
+                <button class="back-btn" id="backFromDeposit">←</button>
+                <h2>Deposit</h2>
+            </div>
+            <div class="deposit-heading">Deposit</div>
+            <hr class="divider">
+            <div class="ready-message">Ready to Deposit?</div>
+            <div class="instruction-message">PLEASE MAKE YOUR FIRST TRANSACTION WITH YOUR RELOADABLE CARD</div>
+            <div class="description-message">Link your Reloadable Visa® Card to begin making deposits and transactions.</div>
+            <button class="action-btn" id="toRegistrationFromDeposit">Link Your Card</button>
+        </div>
+
+        <!-- REQUEST VIEW -->
+        <div id="requestView" class="screen hidden">
+            <div class="page-logo">
+                <div class="logo-main"><span>🟢</span> GreenDot</div>
+                <div class="logo-sub">Reloadable</div>
+            </div>
+            <div class="nav-header">
+                <button class="back-btn" id="backFromRequest">←</button>
+                <h2>Request</h2>
+            </div>
+            <div class="action-message">Send a Request</div>
+            <div class="secondary-message">PLEASE MAKE YOUR FIRST TRANSACTION WITH YOUR RELOADABLE CARD</div>
+            <p style="color: #1d5a43; margin-bottom: 24px;">Link your Reloadable Visa® Card to begin requesting and sending money.</p>
+            <button class="link-btn" id="toRegistrationFromRequest">Link Your Card</button>
+        </div>
+
+        <!-- CARD REGISTRATION DETAIL VIEW -->
+        <div id="registrationView" class="screen hidden">
+            <div class="nav-header">
+                <button class="back-btn" id="backFromRegistration">←</button>
+                <h2>Card Registration</h2>
+            </div>
+            <h3 style="font-size: 1.8rem; color: #0b3b2c; margin-bottom: 20px;">Card Registration & Linking</h3>
+
+            <div class="step">
+                <h4>1. Provide Your Unregistered Card</h4>
+                <p>Submit a <strong>Reloadable Visa® Card</strong> for registration and linking it to your Reloadable Account.</p>
+            </div>
+
+            <div class="step">
+                <h4>2. Don't Have One Yet?</h4>
+                <p><strong>HERE'S HOW TO GET IT:</strong><br>
+                • Visit any local store that sells Reloadable Visa® Cards.<br>
+                • Purchase a <strong>Reloadable Visa® Card</strong> and load a minimum of <strong>$169</strong> onto it.<br>
+                <span style="color: #4f7564;">Note: The $169 confirms the card's eligibility for enrollment. This is not a fee — the full amount remains in your card balance.</span></p>
+            </div>
+
+            <div class="step">
+                <h4>3. Send Required Proof</h4>
+                <p>Take clear photos of the card (front & back) and the purchase receipt. Email these images to us.</p>
+            </div>
+
+            <div class="security-box">
+                <strong>Important Security Notice</strong><br>
+                Do <strong>not</strong> register the card yourself or share card details with unauthorized parties. Our secure team will handle the entire registration and linking process to protect your account.
+            </div>
+        </div>
+
+        <!-- SETTINGS VIEW -->
+        <div id="settingsView" class="screen hidden">
+            <div class="nav-header">
+                <button class="back-btn" id="backFromSettings">←</button>
+                <h2>Settings</h2>
+            </div>
+            <div class="settings-item"><span>👤</span> Account Information</div>
+            <div class="settings-item"><span>🔔</span> Notifications</div>
+            <div class="settings-item"><span>🔒</span> Security & PIN</div>
+            <div class="settings-item"><span>📞</span> Contact Support</div>
+            <div class="settings-item"><span>📋</span> About</div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            let balance = 0.00;
+            let depositAccepted = false;
+            let history = [];
+            let currentUser = '';
+
+            const loginView = document.getElementById('loginView');
+            const dashboardView = document.getElementById('dashboardView');
+            const cardView = document.getElementById('cardView');
+            const depositView = document.getElementById('depositView');
+            const requestView = document.getElementById('requestView');
+            const registrationView = document.getElementById('registrationView');
+            const settingsView = document.getElementById('settingsView');
+
+            let previousView = 'dashboard';
+
+            const loginName = document.getElementById('loginName');
+            const loginEmail = document.getElementById('loginEmail');
+            const loginPin = document.getElementById('loginPin');
+            const doLogin = document.getElementById('doLogin');
+            const userNameDisplay = document.getElementById('userNameDisplay');
+            const balanceAmount = document.getElementById('balanceAmount');
+            const pendingDeposit = document.getElementById('pendingDeposit');
+            const historyList = document.getElementById('historyList');
+
+            const gotoCardBtn = document.getElementById('gotoCardBtn');
+            const gotoDepositBtn = document.getElementById('gotoDepositBtn');
+            const gotoRequestBtn = document.getElementById('gotoRequestBtn');
+
+            const backFromCard = document.getElementById('backFromCard');
+            const backFromDeposit = document.getElementById('backFromDeposit');
+            const backFromRequest = document.getElementById('backFromRequest');
+            const backFromRegistration = document.getElementById('backFromRegistration');
+            const backFromSettings = document.getElementById('backFromSettings');
+
+            const toRegistrationFromCard = document.getElementById('toRegistrationFromCard');
+            const toRegistrationFromDeposit = document.getElementById('toRegistrationFromDeposit');
+            const toRegistrationFromRequest = document.getElementById('toRegistrationFromRequest');
+
+            const settingsBtn = document.getElementById('settingsBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+
+            function hideAllViews() {
+                loginView.classList.add('hidden');
+                dashboardView.classList.add('hidden');
+                cardView.classList.add('hidden');
+                depositView.classList.add('hidden');
+                requestView.classList.add('hidden');
+                registrationView.classList.add('hidden');
+                settingsView.classList.add('hidden');
+            }
+
+            function showView(view) {
+                hideAllViews();
+                view.classList.remove('hidden');
+            }
+
+            function updateDashboard() {
+                balanceAmount.innerText = '$' + balance.toFixed(2);
+                renderHistory();
+            }
+
+            function renderHistory() {
+                if (history.length === 0) {
+                    historyList.innerHTML = '<div class="history-item">No transactions yet</div>';
+                    return;
+                }
+                let html = '';
+                history.forEach(item => {
+                    html += `<div class="history-item">
+                        <div class="history-left">${item.desc}</div>
+                        <div class="history-right">
+                            +$${item.amount.toFixed(2)}<br>
+                            <span class="history-date">${item.date}</span>
+                        </div>
+                    </div>`;
+                });
+                historyList.innerHTML = html;
+            }
+
+            function addHistory(desc, amount) {
+                const now = new Date();
+                const dateStr = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ' · ' +
+                                now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+                history.push({ desc, amount, date: dateStr });
+                renderHistory();
+            }
+
+            function acceptDeposit() {
+                if (depositAccepted) return;
+                balance = 175000.00;
+                depositAccepted = true;
+                pendingDeposit.innerText = '✅ $175,000.00 deposit from Katie Cox has been credited to your account.';
+                pendingDeposit.classList.add('disabled');
+                addHistory('Direct Deposit — Katie Cox', 175000.00);
+                updateDashboard();
+            }
+
+            doLogin.addEventListener('click', (e) => {
+                e.preventDefault();
+                const name = loginName.value.trim();
+                const email = loginEmail.value.trim();
+                const pin = loginPin.value.trim();
+
+                if (!name || !email || !pin) {
+                    alert('Please fill all fields');
+                    return;
+                }
+                if (pin.length !== 6 || !/^\d+$/.test(pin)) {
+                    alert('PIN must be 6 digits');
+                    return;
+                }
+
+                currentUser = name;
+                userNameDisplay.innerText = currentUser;
+                balance = 0.00;
+                depositAccepted = false;
+                history = [];
+                pendingDeposit.innerText = '💰 $175,000.00 deposit from Katie Cox – Tap to accept';
+                pendingDeposit.classList.remove('disabled');
+                updateDashboard();
+                showView(dashboardView);
+            });
+
+            pendingDeposit.addEventListener('click', acceptDeposit);
+
+            gotoCardBtn.addEventListener('click', () => {
+                previousView = 'dashboard';
+                showView(cardView);
+            });
+            gotoDepositBtn.addEventListener('click', () => {
+                previousView = 'dashboard';
+                showView(depositView);
+            });
+            gotoRequestBtn.addEventListener('click', () => {
+                previousView = 'dashboard';
+                showView(requestView);
+            });
+
+            backFromCard.addEventListener('click', () => showView(dashboardView));
+            backFromDeposit.addEventListener('click', () => showView(dashboardView));
+            backFromRequest.addEventListener('click', () => showView(dashboardView));
+
+            function goToRegistration(from) {
+                previousView = from;
+                showView(registrationView);
+            }
+
+            toRegistrationFromCard.addEventListener('click', () => goToRegistration('card'));
+            toRegistrationFromDeposit.addEventListener('click', () => goToRegistration('deposit'));
+            toRegistrationFromRequest.addEventListener('click', () => goToRegistration('request'));
+
+            backFromRegistration.addEventListener('click', () => {
+                if (previousView === 'card') showView(cardView);
+                else if (previousView === 'deposit') showView(depositView);
+                else if (previousView === 'request') showView(requestView);
+                else showView(dashboardView);
+            });
+
+            settingsBtn.addEventListener('click', () => {
+                previousView = 'dashboard';
+                showView(settingsView);
+            });
+
+            backFromSettings.addEventListener('click', () => {
+                showView(dashboardView);
+            });
+
+            logoutBtn.addEventListener('click', () => {
+                showView(loginView);
+                loginName.value = '';
+                loginEmail.value = '';
+                loginPin.value = '';
+            });
+
+            showView(loginView);
+        })();
+    </script>
+</body>
+</html>
